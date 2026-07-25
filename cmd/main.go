@@ -1,20 +1,20 @@
 package main
 
 import (
-	"fmt"
-	"net/http"
+	"github.com/gin-gonic/gin"
 
 	"github.com/swarnim98p-afk/school-admission-api/handlers"
 )
 
 func main() {
 
-	http.HandleFunc("/students", handlers.CreateStudent)
+	// Create Gin router
+	router := gin.Default()
 
-	fmt.Println("Server started on :8080")
+	// Student Routes
+	router.POST("/students", handlers.CreateStudent)
+	router.GET("/students", handlers.GetStudents)
 
-	err := http.ListenAndServe(":8080", nil)
-	if err != nil {
-		panic(err)
-	}
+	// Start server
+	router.Run(":8080")
 }

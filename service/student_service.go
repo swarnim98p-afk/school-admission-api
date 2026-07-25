@@ -9,14 +9,14 @@ import (
 
 func AddStudent(student models.Student) models.Student {
 
-	// Generate a unique ID
 	student.ID = uuid.New().String()
-
-	// Default admission status
 	student.Status = "Pending"
 
-	// Save in memory
-	repository.Students = append(repository.Students, student)
+	repository.SaveStudent(student)
 
 	return student
+}
+
+func GetStudents() []models.Student {
+	return repository.GetAllStudents()
 }
