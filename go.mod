@@ -3,6 +3,8 @@ module github.com/swarnim98p-afk/school-admission-api
 go 1.25.0
 
 require (
+	github.com/aws/aws-lambda-go v1.41.0
+	github.com/awslabs/aws-lambda-go-api-proxy v0.16.2
 	github.com/gin-gonic/gin v1.12.0
 	github.com/google/uuid v1.6.0
 )
