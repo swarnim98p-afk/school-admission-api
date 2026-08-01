@@ -16,10 +16,14 @@ func SaveStudent(student models.Student) error {
 
 	tableName := os.Getenv("TABLE_NAME")
 
+	log.Printf("Student BEFORE marshal: %+v", student)
+
 	item, err := attributevalue.MarshalMap(student)
 	if err != nil {
 		return err
 	}
+
+	log.Printf("Marshalled Item: %+v", item)
 
 	log.Printf("Saving student %s into table %s", student.ID, tableName)
 
@@ -28,7 +32,14 @@ func SaveStudent(student models.Student) error {
 		Item:      item,
 	})
 
-	return err
+	if err != nil {
+		log.Printf("PutItem Error: %v", err)
+		return err
+	}
+
+	log.Println("Student saved successfully")
+
+	return nil
 }
 
 func GetAllStudents() ([]models.Student, error) {
