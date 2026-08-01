@@ -9,9 +9,12 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/swarnim98p-afk/school-admission-api/handlers"
+	"github.com/swarnim98p-afk/school-admission-api/database"
 )
 
 func main() {
+
+	database.InitDynamoDB()
 
 	router := gin.Default()
 
